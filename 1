@@ -1,0 +1,447 @@
+import random
+from flask import Flask
+
+app = Flask(__name__)
+
+sureler_list = [
+
+{
+"no":1,
+"isim":"Fatiha",
+"ayet_sayisi":7,
+"arapca":"""
+بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+الرَّحْمَٰنِ الرَّحِيمِ
+مَالِكِ يَوْمِ الدِّينِ
+إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ
+اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ
+صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ
+""",
+"okunus":"""
+Bismillahirrahmanirrahim
+Elhamdu lillahi rabbil alemin
+Errahmanirrahim
+Maliki yevmiddin
+İyyake na'budu ve iyyake nestein
+İhdinas sıratal mustakim
+Sıratallezine en'amte aleyhim gayril magdubi aleyhim ve led dallin
+"""
+},
+{
+"no":36,
+"isim":"Yasin",
+"ayet_sayisi":83,
+
+"arapca":"""
+يس
+وَالْقُرْآنِ الْحَكِيمِ
+إِنَّكَ لَمِنَ الْمُرْسَلِينَ
+عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ
+تَنزِيلَ الْعَزِيزِ الرَّحِيمِ
+لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ
+لَقَدْ حَقَّ الْقَوْلُ عَلَىٰ أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ
+إِنَّا جَعَلْنَا فِي أَعْنَاقِهِمْ أَغْلَالًا فَهِيَ إِلَى الْأَذْقَانِ فَهُم مُّقْمَحُونَ
+وَجَعَلْنَا مِن بَيْنِ أَيْدِيهِمْ سَدًّا وَمِنْ خَلْفِهِمْ سَدًّا فَأَغْشَيْنَاهُمْ فَهُمْ لَا يُبْصِرُونَ
+وَسَوَاءٌ عَلَيْهِمْ أَأَنذَرْتَهُمْ أَمْ لَمْ تُنذِرْهُمْ لَا يُؤْمِنُونَ
+إِنَّمَا تُنذِرُ مَنِ اتَّبَعَ الذِّكْرَ وَخَشِيَ الرَّحْمَٰنَ بِالْغَيْبِ
+فَبَشِّرْهُ بِمَغْفِرَةٍ وَأَجْرٍ كَرِيمٍ
+إِنَّا نَحْنُ نُحْيِي الْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا وَآثَارَهُمْ
+وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ فِي إِمَامٍ مُّبِينٍ
+وَاضْرِبْ لَهُم مَّثَلًا أَصْحَابَ الْقَرْيَةِ إِذْ جَاءَهَا الْمُرْسَلُونَ
+إِذْ أَرْسَلْنَا إِلَيْهِمُ اثْنَيْنِ فَكَذَّبُوهُمَا فَعَزَّزْنَا بِثَالِثٍ
+فَقَالُوا إِنَّا إِلَيْكُم مُّرْسَلُونَ
+قَالُوا مَا أَنتُمْ إِلَّا بَشَرٌ مِّثْلُنَا
+وَمَا أَنزَلَ الرَّحْمَٰنُ مِن شَيْءٍ
+إِنْ أَنتُمْ إِلَّا تَكْذِبُونَ
+قَالُوا رَبُّنَا يَعْلَمُ إِنَّا إِلَيْكُمْ لَمُرْسَلُونَ
+وَمَا لِيَ لَا أَعْبُدُ الَّذِي فَطَرَنِي وَإِلَيْهِ تُرْجَعُونَ
+أَأَتَّخِذُ مِن دُونِهِ آلِهَةً إِن يُرِدْنِ الرَّحْمَٰنُ بِضُرٍّ لَّا تُغْنِ عَنِّي شَفَاعَتُهُمْ شَيْئًا
+وَلَا يُنقِذُونِ
+إِنِّي إِذًا لَّفِي ضَلَالٍ مُّبِينٍ
+إِنِّي آمَنتُ بِرَبِّكُمْ فَاسْمَعُونِ
+قِيلَ ادْخُلِ الْجَنَّةَ
+قَالَ يَا لَيْتَ قَوْمِي يَعْلَمُونَ
+بِمَا غَفَرَ لِي رَبِّي وَجَعَلَنِي مِنَ الْمُكْرَمِينَ
+وَمَا أَنزَلْنَا عَلَىٰ قَوْمِهِ مِن بَعْدِهِ مِن جُندٍ مِّنَ السَّمَاءِ
+وَمَا كُنَّا مُنزِلِينَ
+إِن كَانَتْ إِلَّا صَيْحَةً وَاحِدَةً فَإِذَا هُمْ خَامِدُونَ
+يَا حَسْرَةً عَلَى الْعِبَادِ
+مَا يَأْتِيهِم مِّن رَّسُولٍ إِلَّا كَانُوا بِهِ يَسْتَهْزِئُونَ
+أَلَمْ يَرَوْا كَمْ أَهْلَكْنَا قَبْلَهُم مِّنَ الْقُرُونِ
+أَنَّهُمْ إِلَيْهِمْ لَا يَرْجِعُونَ
+وَإِن كُلٌّ لَّمَّا جَمِيعٌ لَّدَيْنَا مُحْضَرُونَ
+وَآيَةٌ لَّهُمُ الْأَرْضُ الْمَيْتَةُ
+أَحْيَيْنَاهَا وَأَخْرَجْنَا مِنْهَا حَبًّا فَمِنْهُ يَأْكُلُونَ
+وَجَعَلْنَا فِيهَا جَنَّاتٍ مِّن نَّخِيلٍ وَأَعْنَابٍ
+وَفَجَّرْنَا فِيهَا مِنَ الْعُيُونِ
+لِيَأْكُلُوا مِن ثَمَرِهِ
+وَمَا عَمِلَتْهُ أَيْدِيهِمْ
+أَفَلَا يَشْكُرُونَ
+سُبْحَانَ الَّذِي خَلَقَ الْأَزْوَاجَ كُلَّهَا
+مِمَّا تُنبِتُ الْأَرْضُ وَمِنْ أَنفُسِهِمْ
+وَمِمَّا لَا يَعْلَمُونَ
+وَآيَةٌ لَّهُمُ اللَّيْلُ
+نَسْلَخُ مِنْهُ النَّهَارَ
+فَإِذَا هُم مُّظْلِمُونَ
+وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا
+ذَٰلِكَ تَقْدِيرُ الْعَزِيزِ الْعَلِيمِ
+وَالْقَمَرَ قَدَّرْنَاهُ مَنَازِلَ
+حَتَّىٰ عَادَ كَالْعُرْجُونِ الْقَدِيمِ
+لَا الشَّمْسُ يَنبَغِي لَهَا أَن تُدْرِكَ الْقَمَرَ
+وَلَا اللَّيْلُ سَابِقُ النَّهَارِ
+وَكُلٌّ فِي فَلَكٍ يَسْبَحُونَ
+وَآيَةٌ لَّهُمْ أَنَّا حَمَلْنَا ذُرِّيَّتَهُمْ فِي الْفُلْكِ الْمَشْحُونِ
+وَخَلَقْنَا لَهُم مِّن مِّثْلِهِ مَا يَرْكَبُونَ
+وَإِن نَّشَأْ نُغْرِقْهُمْ فَلَا صَرِيخَ لَهُمْ
+وَلَا هُمْ يُنقَذُونَ
+إِلَّا رَحْمَةً مِّنَّا وَمَتَاعًا إِلَىٰ حِينٍ
+وَإِذَا قِيلَ لَهُمُ اتَّقُوا مَا بَيْنَ أَيْدِيكُمْ
+وَمَا خَلْفَكُمْ لَعَلَّكُمْ تُرْحَمُونَ
+وَمَا تَأْتِيهِم مِّنْ آيَةٍ مِّنْ آيَاتِ رَبِّهِمْ
+إِلَّا كَانُوا عَنْهَا مُعْرِضِينَ
+وَإِذَا قِيلَ لَهُمْ أَنفِقُوا مِمَّا رَزَقَكُمُ اللَّهُ
+قَالَ الَّذِينَ كَفَرُوا لِلَّذِينَ آمَنُوا
+أَنُطْعِمُ مَن لَّوْ يَشَاءُ اللَّهُ أَطْعَمَهُ
+إِنْ أَنتُمْ إِلَّا فِي ضَلَالٍ مُّبِينٍ
+وَيَقُولُونَ مَتَىٰ هَٰذَا الْوَعْدُ إِن كُنتُمْ صَادِقِينَ
+مَا يَنظُرُونَ إِلَّا صَيْحَةً وَاحِدَةً
+تَأْخُذُهُمْ وَهُمْ يَخِصِّمُونَ
+فَلَا يَسْتَطِيعُونَ تَوْصِيَةً
+وَلَا إِلَىٰ أَهْلِهِمْ يَرْجِعُونَ
+وَنُفِخَ فِي الصُّورِ
+فَإِذَا هُم مِّنَ الْأَجْدَاثِ إِلَىٰ رَبِّهِمْ يَنسِلُونَ
+قَالُوا يَا وَيْلَنَا مَن بَعَثَنَا مِن مَّرْقَدِنَا
+هَٰذَا مَا وَعَدَ الرَّحْمَٰنُ
+وَصَدَقَ الْمُرْسَلُونَ
+إِن كَانَتْ إِلَّا صَيْحَةً وَاحِدَةً
+فَإِذَا هُمْ جَمِيعٌ لَّدَيْنَا مُحْضَرُونَ
+فَالْيَوْمَ لَا تُظْلَمُ نَفْسٌ شَيْئًا
+وَلَا تُجْزَوْنَ إِلَّا مَا كُنتُمْ تَعْمَلُونَ
+إِنَّ أَصْحَابَ الْجَنَّةِ الْيَوْمَ فِي شُغُلٍ فَاكِهُونَ
+هُمْ وَأَزْوَاجُهُمْ فِي ظِلَالٍ عَلَى الْأَرَائِكِ مُتَّكِئُونَ
+لَهُمْ فِيهَا فَاكِهَةٌ وَلَهُم مَّا يَدَّعُونَ
+سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ
+وَامْتَازُوا الْيَوْمَ أَيُّهَا الْمُجْرِمُونَ
+أَلَمْ أَعْهَدْ إِلَيْكُمْ يَا بَنِي آدَمَ
+أَن لَّا تَعْبُدُوا الشَّيْطَانَ
+إِنَّهُ لَكُمْ عَدُوٌّ مُّبِينٌ
+وَأَنِ اعْبُدُونِي
+هَٰذَا صِرَاطٌ مُّسْتَقِيمٌ
+وَلَقَدْ أَضَلَّ مِنكُمْ جِبِلًّا كَثِيرًا
+أَفَلَمْ تَكُونُوا تَعْقِلُونَ
+هَٰذِهِ جَهَنَّمُ الَّتِي كُنتُمْ تُوعَدُونَ
+اصْلَوْهَا الْيَوْمَ بِمَا كُنتُمْ تَكْفُرُونَ
+الْيَوْمَ نَخْتِمُ عَلَىٰ أَفْوَاهِهِمْ
+وَتُكَلِّمُنَا أَيْدِيهِمْ
+وَتَشْهَدُ أَرْجُلُهُم بِمَا كَانُوا يَكْسِبُونَ
+وَلَوْ نَشَاءُ لَطَمَسْنَا عَلَىٰ أَعْيُنِهِمْ
+فَاسْتَبَقُوا الصِّرَاطَ
+فَأَنَّىٰ يُبْصِرُونَ
+وَلَوْ نَشَاءُ لَمَسَخْنَاهُمْ عَلَىٰ مَكَانَتِهِمْ
+فَمَا اسْتَطَاعُوا مُضِيًّا وَلَا يَرْجِعُونَ
+وَمَن نُّعَمِّرْهُ نُنَكِّسْهُ فِي الْخَلْقِ
+أَفَلَا يَعْقِلُونَ
+وَمَا عَلَّمْنَاهُ الشِّعْرَ
+وَمَا يَنبَغِي لَهُ
+إِنْ هُوَ إِلَّا ذِكْرٌ وَقُرْآنٌ مُّبِينٌ
+لِيُنذِرَ مَن كَانَ حَيًّا
+وَيَحِقَّ الْقَوْلُ عَلَى الْكَافِرِينَ
+أَوَلَمْ يَرَوْا أَنَّا خَلَقْنَا لَهُم
+مِّمَّا عَمِلَتْ أَيْدِينَا أَنْعَامًا
+فَهُمْ لَهَا مَالِكُونَ
+وَذَلَّلْنَاهَا لَهُمْ
+فَمِنْهَا رَكُوبُهُمْ
+وَمِنْهَا يَأْكُلُونَ
+وَلَهُمْ فِيهَا مَنَافِعُ وَمَشَارِبُ
+أَفَلَا يَشْكُرُونَ
+وَاتَّخَذُوا مِن دُونِ اللَّهِ آلِهَةً
+لَّعَلَّهُمْ يُنصَرُونَ
+لَا يَسْتَطِيعُونَ نَصْرَهُمْ
+وَهُمْ لَهُمْ جُندٌ مُّحْضَرُونَ
+فَلَا يَحْزُنكَ قَوْلُهُمْ
+إِنَّا نَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ
+أَوَلَمْ يَرَ الْإِنسَانُ
+أَنَّا خَلَقْنَاهُ مِن نُّطْفَةٍ
+فَإِذَا هُوَ خَصِيمٌ مُّبِينٌ
+وَضَرَبَ لَنَا مَثَلًا
+وَنَسِيَ خَلْقَهُ
+قَالَ مَن يُحْيِي الْعِظَامَ وَهِيَ رَمِيمٌ
+قُلْ يُحْيِيهَا الَّذِي أَنشَأَهَا أَوَّلَ مَرَّةٍ
+وَهُوَ بِكُلِّ خَلْقٍ عَلِيمٌ
+الَّذِي جَعَلَ لَكُم مِّنَ الشَّجَرِ الْأَخْضَرِ نَارًا
+فَإِذَا أَنتُم مِّنْهُ تُوقِدُونَ
+أَوَلَيْسَ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ
+بِقَادِرٍ عَلَىٰ أَن يَخْلُقَ مِثْلَهُم
+بَلَىٰ وَهُوَ الْخَلَّاقُ الْعَلِيمُ
+إِنَّمَا أَمْرُهُ
+إِذَا أَرَادَ شَيْئًا
+أَن يَقُولَ لَهُ كُن فَيَكُونُ
+فَسُبْحَانَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ
+وَإِلَيْهِ تُرْجَعُونَ
+
+ عَلَيْنَا إِلَّا الْبَلَاغُ الْمُبِينُ
+""",
+
+"okunus":"""
+Ya Sin
+Vel kur'anil hakim
+İnneke leminel murselin
+Ala sıratin mustakim
+Tenzilel azizir rahim
+Li tunzira kavmen ma unzira aba'uhum fehum gafilun
+Lekad hakkal kavlu ala ekserihim fehum la yu'minun
+İnna cealna fi a'nakihim aglalen fehiye ilel ezkani fehum mukmehun
+Ve cealna min beyni eydihim seddan ve min halfihim seddan
+Feağşeynahum fehum la yubsirun
+Ve sevaun aleyhim eenzertehum em lem tunzirhum la yu'minun
+İnnema tunziru menittebeaz zikra ve haşiyer rahmane bil ğayb
+Fe beşşirhu bi mağfiratin ve ecrin kerim
+İnna nahnu nuhyil mevta ve nektubu ma kaddemu ve asarahum
+Ve kulle şey'in ahsaynahu fi imamin mubin
+Ve ma liye la a'budullezi fatarani ve ileyhi turceun
+Eettehizu min dunihi aliheten in yuridnir rahmanu bidurrin la tugni anni şefaatuhum şey'en ve la yunkizun
+İnni izan lefi dalalin mubin
+İnni amentu bi rabbikum fesmeun
+Kile duhuli'l cennete kale ya leyte kavmi ya'lemun
+Bima gafera li rabbi ve cealeni minel mukremin
+Ve ma enzelnâ ala kavmihi min ba'dihi min cundin mines semai ve ma kunna munzilin
+İn kanet illa sayhaten vahideten feiza hum hamidun
+Ya hasreten alel ibad ma ye'tihim min rasulin illa kanu bihi yestehziun
+Elem yerav kem ehlekna kablehum minel kurun ennehum ileyhim la yerciun
+Ve in kullun lemma cemiun ledeyna muhdarun
+Ve ayetun lehumul ardu'l meytetu ahyeynaha ve ahracna minha habben feminhu ye'kulun
+Ve cealna fiha cennatin min nehilin ve a'nabin ve feccerna fiha minel uyun
+Liye'kulu min semerihi ve ma amilet-hu eydihim efela yeşkurun
+Subhanellezi halekal ezvace kulleha mimma tunbitul ardu ve min enfusihim ve mimma la ya'lemun
+Ve ayetun lehumul leylu neslehu minhun nehara feiza hum muzlimun
+Veş şemsu tecri li mustekarrin leha zalike takdirul azizil alim
+Vel kamer kaddernahu menazile hatta ade kel urcunil kadim
+Leş şemsu yenbagi leha en tudrikal kamera ve lel leylu sabikun nehar ve kullun fi felekin yesbehun
+Ve ayetun lehum enna hamelna zurriyyetehum fil fulkil meşhun
+Ve halakna lehum min mislihi ma yerkebun
+Ve in neşe nugrikhum fela sarikha lehum ve la hum yunkazun
+İlla rahmeten minna ve metaen ila hin
+Ve iza kile lehumutteku ma beyne eydikum ve ma halfekum leallekum turhamun
+Ve ma te'tihim min ayetin min ayati rabbihim illa kanu anha mu'ridin
+Ve iza kile lehum enfiku mimma razekakumullah kalellezine keferu lillezine amenu enut'imu men lev yeşaullahu at'ameh in entum illa fi dalalin mubin
+Ve yekulune meta hazel va'du in kuntum sadikin
+Ma yenzurune illa sayhaten vahideten te'huzuhum ve hum yahassimun
+Fela yestetiune tavsiyeten ve la ila ehlihim yerciun
+Ve nufiha fis suri feiza hum minel ecdasi ila rabbihim yensilun
+Kalu ya veylena men beasena min merkadina haza ma veader rahman ve sadekal murselun
+İn kanet illa sayhaten vahideten feiza hum cemiun ledeyna muhdarun
+Fel yevme la tuzlemu nefsun şey'en ve la tuczevne illa ma kuntum ta'melun
+İnne ashabul cenneti'l yevme fi şugulin fakihun
+Hum ve ezvacuhum fi zilalin alel eraiki muttekikun
+Lehum fiha fakihatun ve lehum ma yeddeun
+Selamun kavlen min rabbir rahim
+Vemtazu'l yevme eyyuhel mucrimun
+Elem a'hed ileykum ya beni ademe en la ta'buduş şeytan innehu lekum aduvvun mubin
+Ve eni'buduni haza sıratun mustakim
+Ve lekad edalle minkum cibillen kesira efelam tekunu ta'kilun
+Hazihi cehennemulleti kuntum tuadun
+İslevhel yevme bima kuntum tekfurun
+El yevme nahtimu ala efvahihim ve tukellimuna eydihim ve teşhedu erculuhum bima kanu yeksibun
+Ve lev neşa letamesna ala a'yunihim festebekus sırata feenna yubsirun
+Ve lev neşa lemesahnâhum ala mekanetihim femesteta'u mudiyyen ve la yerciun
+Ve men nuammirhu nunekkis-hu fil halk efela ya'kilun
+Ve ma allemnahuş şi'ra ve ma yenbagi leh in huve illa zikrun ve kur'anun mubin
+Liyunzire men kane hayyen ve yehikkal kavlu alel kafirin
+Evelem yerav enna halakna lehum mimma amilet eydina en'amen fehum leha malikun
+Ve zellelnaha lehum femenha ركوبهم ve منها يأكلون
+Ve lehum fiha menafi'u ve meşarib efela yeşkurun
+Vettehazu min dunillahi aliheten leallehum yunsarun
+La yestetiune nasrahum ve hum lehum cundun muhdarun
+Fela yahzunke kavluhum inna na'lemu ma yusirrune ve ma yu'linun
+Evelem yeral insanu enna halaknahu min nutfetin feiza huve hasimun mubin
+Ve darabe lena meselen ve nesiye halkah kal men yuhyil izame ve hiye remim
+Kul yuhyihellezî enşeeha evvele merrah ve huve bikulli halkin alim
+Ellezî ceale lekum mineş şeceril ahdari naren feiza entum minhu tukidun
+Eveleysellezi halakas semavati vel arda bikadirin ala en yahluka mislehum bela ve huvel hallakul alim
+İnnema emruhu iza اراد شيئا en yekule lehu kun feyekun
+Fesubhanellezi biyedihi melekutu kulli şey'in ve ileyhi turceun
+"""
+
+},
+
+{
+"no":103,
+"isim":"Asr",
+"ayet_sayisi":3,
+"arapca":"""
+وَالْعَصْرِ
+إِنَّ الْإِنسَانَ لَفِي خُسْرٍ
+إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ
+""",
+"okunus":"""
+Vel asr
+İnnel insane lefi husr
+İllellezine amenu ve amilus salihati ve tevasav bil hakkı ve tevasav bis sabr
+"""
+},
+
+{
+"no":108,
+"isim":"Kevser",
+"ayet_sayisi":3,
+"arapca":"""
+إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ
+فَصَلِّ لِرَبِّكَ وَانْحَرْ 
+إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ
+""",
+"okunus":"""
+İnna a'taynake'l kevser
+Fesalli li rabbike venhar
+İnne şanieke huvel ebter
+"""
+},
+
+{
+"no":109,
+"isim":"Kafirun",
+"ayet_sayisi":6,
+"arapca":"""
+قُلْ يَا أَيُّهَا الْكَافِرُونَ
+لَا أَعْبُدُ مَا تَعْبُدُونَ
+وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ
+وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ
+وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ
+لَكُمْ دِينُكُمْ وَلِيَ دِينِ
+""",
+"okunus":"""
+Kul ya eyyuhel kafirun
+La a'budu ma ta'budun
+Ve la entum abidune ma a'bud
+Ve la ene abidun ma abedtum
+Ve la entum abidune ma a'bud
+Lekum dinukum ve liye din
+"""
+},
+
+{
+"no":110,
+"isim":"Nasr",
+"ayet_sayisi":3,
+"arapca":"""
+إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ
+وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا
+فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ إِنَّهُ كَانَ تَوَّابًا
+""",
+"okunus":"""
+İza cae nasrullahi vel feth
+Ve raeyten nase yedhulune fi dinillahi efvaca
+Fesebbih bihamdi rabbike vestagfirh innehu kane tevvaba
+"""
+},
+
+{
+"no":111,
+"isim":"Tebbet",
+"ayet_sayisi":5,
+"arapca":"""
+تَبَّتْ يَدَا أَبِي لَهَبٍ وَتَبَّ
+مَا أَغْنَىٰ عَنْهُ مَالُهُ وَمَا كَسَبَ
+سَيَصْلَىٰ نَارًا ذَاتَ لَهَبٍ
+وَامْرَأَتُهُ حَمَّالَةَ الْحَطَبِ
+فِي جِيدِهَا حَبْلٌ مِّن مَّسَدٍ
+""",
+"okunus":"""
+Tebbet yeda ebi lehebin ve teb
+Ma ağna anhu maluhu ve ma keseb
+Seyasla naren zate leheb
+Vemraetuhu hammaletel hatab
+Fi cidiha hablun min mesed
+"""
+},
+
+{
+"no":112,
+"isim":"İhlas",
+"ayet_sayisi":4,
+"arapca":"""
+قُلْ هُوَ اللَّهُ أَحَدٌ
+اللَّهُ الصَّمَدُ
+لَمْ يَلِدْ وَلَمْ يُولَدْ
+وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ
+""",
+"okunus":"""
+Kul huvallahu ehad
+Allahus samed
+Lem yelid ve lem yuled
+Ve lem yekun lehu kufuven ehad
+"""
+},
+
+{
+"no":113,
+"isim":"Felak",
+"ayet_sayisi":5,
+"arapca":"""
+قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ
+مِن شَرِّ مَا خَلَقَ
+وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ
+وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ
+وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ
+""",
+"okunus":"""
+Kul euzü birabbil felak
+Min şerri ma halak
+Ve min şerri ğasikin iza vekab
+Ve min şerrin neffasati fil ukad
+Ve min şerri hasidin iza hased
+"""
+},
+
+{
+"no":114,
+"isim":"Nas",
+"ayet_sayisi":6,
+"arapca":"""
+قُلْ أَعُوذُ بِرَبِّ النَّاسِ
+مَلِكِ النَّاسِ
+إِلَٰهِ النَّاسِ
+مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ
+الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ
+مِنَ الْجِنَّةِ وَالنَّاسِ
+""",
+"okunus":"""
+Kul euzü birabbin nas
+Melikin nas
+İlahin nas
+Min şerril vesvasil hannas
+Ellezî yuvesvisu fi sudurin nas
+Minel cinneti ven nas
+"""
+}
+
+]
+
+
+
+
+ 
+facts_list = ["Teknolojik bağımlılıktan mustarip olan çoğu kişi, kendilerini şebeke kapsama alanı dışında bulduklarında veya cihazlarını kullanamadıkları zaman yoğun stres yaşarlar.", "2018 yılında yapılan bir araştırmaya göre 18-34 yaş arası kişilerin %50'den fazlası kendilerini akıllı telefonlarına bağımlı olarak görüyor.", "2019'da yapılan bir araştırmaya göre, insanların %60'ından fazlası akıllı telefonlarındaki iş mesajlarına işten ayrıldıktan sonraki 15 dakika içinde yanıt veriyor.", "İsmin ne diğeceğimi sanma","ismimi bileni bul gel sana 1 kuruş bile vermem","Bu mesajı okuyabiliyorsan lecolasın ama eğerki okuyamıyorsan cola turka değilsin lecolasın dermişim", "rasgeleee girdin sayı ve noktalarııı anladınnnn gizli siteler varmıııışşşş" ,"ooohaaaa bu siteyi nasssilll buldunnnn"]
+
+@app.route("/")
+def hello():
+    return f'<h1> Merhaba </h1>'
+
+@app.route("/rastgele")
+def facts():
+    return f'<p>-{random.choice(facts_list)}</p>'
+
+@app.route("/VS")
+def VS():
+    return f'<h1>Kötüler:creeper enderman zambi iskelet ejder blaze. iyiler : ben</h1>'
+
+@app.route("/Sureler")
+def sureler():
+
+    sure = random.choice(sureler_list)
+    return f"<h2>{sure['isim']}</h2><p>{sure['arapca']}</p>"
+
+
+
+
+app.run(debug=True)
